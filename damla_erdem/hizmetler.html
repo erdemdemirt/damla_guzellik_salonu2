@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hizmetler - Damla Guzellik</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f9f2ff;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #eee;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      color: #a020f0;
+    }
+
+    .logo span {
+      color: #ff3e9e;
+    }
+
+    .nav-links a {
+      margin-left: 16px;
+      text-decoration: none;
+      color: #444;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: #a020f0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff3e9e, #a020f0);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(160, 32, 240, 0.3);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 16px;
+      margin-bottom: 40px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #2c1435;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid rgba(255, 62, 158, 0.3);
+      font-size: 12px;
+      color: #a020f0;
+      margin-bottom: 10px;
+    }
+
+    .hero-cards {
+      background: linear-gradient(135deg, #ffebf7, #f3e7ff);
+      border-radius: 24px;
+      padding: 20px;
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .hero-cards h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #7a1fbf;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: rgba(255, 62, 158, 0.08);
+      color: #ff3e9e;
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+
+    section {
+      margin-bottom: 32px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    section h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #3a124f;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .info-box {
+      font-size: 13px;
+      background: #faf5ff;
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+
+    .info-box strong {
+      color: #7a1fbf;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    th, td {
+      padding: 7px 6px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    th {
+      background: #faf5ff;
+      color: #7a1fbf;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .category-title {
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #7a1fbf;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    label {
+      font-size: 13px;
+      color: #444;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 13px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #777;
+      padding: 16px;
+    }
+
+    .notice {
+      font-size: 12px;
+      color: #888;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo">Damla <span>Guzellik</span></div>
+      <div class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="hizmetler.html">Hizmetler</a>
+        <a href="fiyatlar.html">Fiyatlar</a>
+        <a href="randevu.html">Randevu</a>
+        <a href="iletisim.html">Iletisim</a>
+      </div>
+      <button class="btn-primary" onclick="document.getElementById('randevu')?.scrollIntoView({behavior:'smooth'})">
+        Randevu Olustur
+      </button>
+    </div>
+  </header>
+
+<main>
+<section id="hizmetler">
+      <h2>Hizmetler</h2>
+      <p class="section-sub">
+        Damla Güzellik Salonu’nda yüz bakımı, vücut ağda ve el & ayak bakımı kategorilerinde profesyonel hizmetler sunuyoruz.
+      </p>
+      <div class="grid-2">
+        <div class="info-box">
+          <strong>Yüz Bakımı</strong>
+          <ul>
+            <li>Kaş Alımı</li>
+            <li>Kaş & Bıyık</li>
+            <li>Yüz Sir (Komple)</li>
+            <li>Kirpik Lifting</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <strong>Vücut Ağda</strong>
+          <ul>
+            <li>Koltuk Altı</li>
+            <li>Bel – Kalça – Göbek</li>
+            <li>Kollar</li>
+            <li>Özel Bölge</li>
+            <li>Bacak (Alt / Üst)</li>
+            <li>Tüm Bacak</li>
+            <li>Tüm Vücut</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <strong>El ve Ayak Bakım</strong>
+          <ul>
+            <li>Manikür</li>
+            <li>Pedikür</li>
+            <li>Manikür & Pedikür</li>
+            <li>Kalıcı Oje</li>
+            <li>Protez Tırnak</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <strong>Avantajlar</strong>
+          <ul>
+            <li>Uzman personel</li>
+            <li>Hijyenik ortam</li>
+            <li>Randevu ile beklemeden hizmet</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+</main>
+
+  <footer>
+    Damla Guzellik Salonu – Proje Sunumu Icin Hazirlanmis Ornek Web Sitesi
+  </footer>
+
+<script src="//code.tidio.co/xzaawtf1klpivxfcsnwenaxtwlbr1y8i.js" async></script>
+</body>
+
+</html>
